@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion'
 import { ArrowLeft } from 'lucide-react'
-import { Link } from 'react-router-dom'
+import { Link } from 'react-router'
 import { Button } from '../components/ui/Button'
 import { siteConfig } from '../data/site'
 import { pageReveal } from '../lib/animations'

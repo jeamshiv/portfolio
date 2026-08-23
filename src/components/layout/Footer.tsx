@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion'
 import { PenLine } from 'lucide-react'
-import { Link } from 'react-router-dom'
+import { Link } from 'react-router'
 import { navLinks, siteConfig } from '../../data/site'
 import {
   GithubIcon,

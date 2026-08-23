@@ -9,7 +9,7 @@ import {
   Sparkles,
   Zap,
 } from 'lucide-react'
-import { Link } from 'react-router-dom'
+import { Link } from 'react-router'
 import type { ProjectDetail } from '../../data/projects/types'
 import { getProjectTechnologyLabels } from '../../data/projects'
 import { fadeInUp, staggerContainer } from '../../lib/animations'

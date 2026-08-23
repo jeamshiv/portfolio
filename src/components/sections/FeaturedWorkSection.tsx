@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion'
 import { ArrowUpRight, CheckCircle2, Globe, Smartphone } from 'lucide-react'
-import { Link } from 'react-router-dom'
+import { Link } from 'react-router'
 import { getFeaturedProject } from '../../data/projects'
 import { fadeInUp, slideInRight, staggerContainer } from '../../lib/animations'
 import { Button } from '../ui/Button'

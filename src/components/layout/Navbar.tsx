@@ -1,7 +1,7 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import { Menu, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
-import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router'
 import { navLinks, siteConfig } from '../../data/site'
 import { useActiveSection, useScrollProgress } from '../../hooks/useActiveSection'
 import { cn, scrollToSection } from '../../lib/utils'

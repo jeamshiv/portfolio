@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { Navigate, useParams } from 'react-router-dom'
+import { Navigate, useParams } from 'react-router'
 import { BlogSection } from '../components/sections/BlogSection'
 import { ContactSection } from '../components/sections/ContactSection'
 import {

@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion'
 import { useEffect } from 'react'
-import { useLocation } from 'react-router-dom'
+import { useLocation } from 'react-router'
 import { AboutSection } from '../components/sections/AboutSection'
 import { BlogSection } from '../components/sections/BlogSection'
 import { ContactSection } from '../components/sections/ContactSection'
