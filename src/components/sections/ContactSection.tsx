@@ -3,25 +3,35 @@ import { motion } from 'framer-motion'
 import { Loader2, Mail, MapPin, Phone, Send } from 'lucide-react'
 import { useState } from 'react'
 import * as Yup from 'yup'
-import { siteConfig } from '../../data/site'
+import { getPhoneDisplay, getPhoneTelHref, siteConfig } from '../../data/site'
 import { fadeInUp, staggerContainer } from '../../lib/animations'
 import { cn } from '../../lib/utils'
 import { Button } from '../ui/Button'
 import { Card } from '../ui/Card'
 import { SectionHeader } from '../ui/SectionHeader'
 
-const contactInfo = [
+type ContactInfoItem = {
+  icon: typeof MapPin
+  label: string
+  value: string
+  href?: string
+  /** Build dial link on click so the number isn't in a static tel: href */
+  onCall?: () => void
+}
+
+const contactInfo: ContactInfoItem[] = [
   {
     icon: MapPin,
     label: 'Address',
     value: siteConfig.location,
-    href: undefined,
   },
   {
     icon: Phone,
     label: 'Phone',
-    value: siteConfig.phone,
-    href: `tel:${siteConfig.phone.replace(/\s/g, '')}`,
+    value: getPhoneDisplay(),
+    onCall: () => {
+      window.location.href = getPhoneTelHref()
+    },
   },
   {
     icon: Mail,
@@ -29,7 +39,7 @@ const contactInfo = [
     value: siteConfig.email,
     href: `mailto:${siteConfig.email}`,
   },
-] as const
+]
 
 /** Must match the Netlify form name (and the static form in index.html). */
 const NETLIFY_FORM_NAME = 'PortfolioContactForm'
@@ -294,16 +304,22 @@ export function ContactSection() {
             viewport={{ once: true, margin: '-60px' }}
             className="space-y-4"
           >
-            {contactInfo.map(({ icon: Icon, label, value, href }) => (
+            {contactInfo.map(({ icon: Icon, label, value, href, onCall }) => (
               <motion.div key={label} variants={fadeInUp}>
                 <Card className="p-5 sm:p-6" hover={false}>
                   {href ? (
-                    <a
-                      href={href}
-                      className="group/link flex items-center gap-4"
-                    >
+                    <a href={href} className="group/link flex items-center gap-4">
                       <ContactInfoContent Icon={Icon} label={label} value={value} linked />
                     </a>
+                  ) : onCall ? (
+                    <button
+                      type="button"
+                      onClick={onCall}
+                      className="group/link flex w-full items-center gap-4 text-left"
+                      aria-label={`Call ${value}`}
+                    >
+                      <ContactInfoContent Icon={Icon} label={label} value={value} linked />
+                    </button>
                   ) : (
                     <div className="flex items-center gap-4">
                       <ContactInfoContent Icon={Icon} label={label} value={value} />

@@ -9,7 +9,11 @@ export const siteConfig = {
   siteUrl: 'https://jeamshiv.netlify.app',
   greeting: 'Hello, I\'m',
   email: 'jeamshiv@gmail.com',
-  phone: '+91 8750303073',
+  /**
+   * Phone stored in parts so the full number isn't a single scrapeable string.
+   * Display: "+91 8750 303 073" — joined only at render / click time.
+   */
+  phoneParts: ['+91', '8750', '303', '073'] as const,
   location: 'Faridabad, Haryana',
   resumeUrl: '/assets/Shivam-Kumar-Resume.pdf',
   social: {
@@ -27,3 +31,13 @@ export const navLinks = [
   { label: 'Blog', href: 'blog' },
   { label: 'Contact', href: 'contact' },
 ] as const
+
+/** Spaced display form, e.g. "+91 8750 303 073" */
+export function getPhoneDisplay() {
+  return siteConfig.phoneParts.join(' ')
+}
+
+/** Digits for dialing — built only when needed */
+export function getPhoneTelHref() {
+  return `tel:${siteConfig.phoneParts.join('')}`
+}
